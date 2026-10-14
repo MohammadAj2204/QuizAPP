@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>College Quiz Competition</title>
+
+    <style>
+        .option {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 15px 0;
+    padding: 22px;
+    background-color: #243047;
+    color: white;
+    border: 3px solid #64748b;
+    border-radius: 14px;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+}
+
+.option.correct {
+    background-color: #15803d !important;
+    border-color: #4ade80 !important;
+    color: white !important;
+}
+
+.option.wrong {
+    background-color: #b91c1c !important;
+    border-color: #f87171 !important;
+    color: white !important;
+}
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .question-card {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 35px;
+            background: #1e293b;
+            border-radius: 15px;
+        }
+
+        .question-text {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            font-size: 23px;
+            margin: 15px;
+            padding: 15px;
+            background: #334155;
+            border-radius: 8px;
+        }
+
+        .timer {
+            font-size: 30px;
+            color: #facc15;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 12px 25px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .answer {
+            font-size: 25px;
+            color: #4ade80;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>
+    College Quiz — Round
+    <span th:text="${roundNumber}"></span>
+</h1>
+
+<div th:if="${#lists.isEmpty(questions)}">
+    <h2>No questions are available for this round.</h2>
+    <a href="/">Back to Home</a>
+</div>
+
+<div th:unless="${#lists.isEmpty(questions)}">
+
+    <div class="timer">
+        Time remaining: <span id="timer">30</span> seconds
+    </div>
+
+    <div class="question-card">
+
+        <div th:each="question, status : ${questions}"
+             class="question-item"
+             th:attr="data-answer=${question.correctAnswer}"
+             th:style="${status.first} ? 'display:block' : 'display:none'">
+
+            <h2 th:text="${question.questionText}"
+                class="question-text">
+            </h2>
+
+            <div class="option" data-option="A">
+                A. <span th:text="${question.optionA}"></span>
+            </div>
+
+            <div class="option" data-option="B">
+                B. <span th:text="${question.optionB}"></span>
+            </div>
+
+            <div class="option" data-option="C">
+                C. <span th:text="${question.optionC}"></span>
+            </div>
+
+            <div class="option" data-option="D">
+                D. <span th:text="${question.optionD}"></span>
+            </div>
+
+
+            <div class="answer" hidden>
+                Correct answer:
+                <span class="correct-answer"></span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <button id="nextButton" type="button">
+        Next Question
+    </button>
+
+</div>
+
+<script th:src="@{/js/quiz.js}"></script>
+
+</body>
+</html>
