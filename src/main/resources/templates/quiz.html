@@ -1,42 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>College Quiz Competition</title>
 
     <style>
-        .option {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    margin: 15px 0;
-    padding: 22px;
-    background-color: #243047;
-    color: white;
-    border: 3px solid #64748b;
-    border-radius: 14px;
-    font-size: 26px;
-    font-weight: bold;
-    text-align: left;
-    cursor: pointer;
-}
-
-.option.correct {
-    background-color: #15803d !important;
-    border-color: #4ade80 !important;
-    color: white !important;
-}
-
-.option.wrong {
-    background-color: #b91c1c !important;
-    border-color: #f87171 !important;
-    color: white !important;
-}
         body {
             font-family: Arial, sans-serif;
             background: #101827;
@@ -59,11 +31,35 @@
         }
 
         .option {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 15px 0;
+            padding: 20px;
+            background-color: #334155;
+            color: white;
+            border: 3px solid #64748b;
+            border-radius: 14px;
             font-size: 23px;
-            margin: 15px;
-            padding: 15px;
-            background: #334155;
-            border-radius: 8px;
+            font-weight: bold;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            border-color: #93c5fd;
+        }
+
+        .option.correct {
+            background-color: #15803d !important;
+            border-color: #4ade80 !important;
+            color: white !important;
+        }
+
+        .option.wrong {
+            background-color: #b91c1c !important;
+            border-color: #f87171 !important;
+            color: white !important;
         }
 
         .timer {
@@ -71,11 +67,35 @@
             color: #facc15;
         }
 
-        button {
-            font-size: 20px;
-            padding: 12px 25px;
-            margin-top: 20px;
-            cursor: pointer;
+        .quiz-progress {
+            width: 100%;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .question-counter {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: #475569;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background-color: #22c55e;
+            border-radius: 10px;
+            transition: width 0.3s ease;
         }
 
         .answer {
@@ -83,11 +103,24 @@
             color: #4ade80;
             margin-top: 25px;
         }
+
+        #nextButton {
+            font-size: 20px;
+            padding: 12px 25px;
+            margin-top: 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+        }
+
+        #nextButton:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 
 <body>
-
 <h1>
     College Quiz — Round
     <span th:text="${roundNumber}"></span>
@@ -101,19 +134,31 @@
 <div th:unless="${#lists.isEmpty(questions)}">
 
     <div class="timer">
-        Time remaining: <span id="timer">30</span> seconds
+        Time remaining: <span id="timer">20</span> seconds
     </div>
 
+    <!-- Progress display: ONE shared counter for the entire round -->
     <div class="question-card">
+        <div class="quiz-progress">
+            <div class="question-counter">
+                <span id="questionNumber">Question 1</span>
+                <span id="progressPercentage">0%</span>
+            </div>
 
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Questions -->
         <div th:each="question, status : ${questions}"
              class="question-item"
              th:attr="data-answer=${question.correctAnswer}"
              th:style="${status.first} ? 'display:block' : 'display:none'">
 
-            <h2 th:text="${question.questionText}"
-                class="question-text">
-            </h2>
+            <div class="question-text"
+                 th:text="${question.questionText}">
+            </div>
 
             <div class="option" data-option="A">
                 A. <span th:text="${question.optionA}"></span>
@@ -130,7 +175,6 @@
             <div class="option" data-option="D">
                 D. <span th:text="${question.optionD}"></span>
             </div>
-
 
             <div class="answer" hidden>
                 Correct answer:
@@ -151,3 +195,4 @@
 
 </body>
 </html>
+

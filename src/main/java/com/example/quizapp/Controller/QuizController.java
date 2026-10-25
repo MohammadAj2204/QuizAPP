@@ -17,7 +17,7 @@ public class QuizController {
         this.questionService=questionService;
     }
     @GetMapping("/")
-    public String home() {
+    public String home(){
         return "index";
     }
     @GetMapping("/round/{roundNumber}")

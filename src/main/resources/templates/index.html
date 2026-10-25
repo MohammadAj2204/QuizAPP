@@ -50,6 +50,65 @@
             color: #94a3b8;
             letter-spacing: 2px;
         }
+        /* College logo in the navbar */
+.brand-container {
+display: flex;
+align-items: center;
+gap: 14px;
+}
+
+.navbar-logo {
+width: 58px;
+height: 58px;
+object-fit: contain;
+background: #ffffff;
+border-radius: 10px;
+padding: 3px;
+}
+
+/* Main hero section with college logo */
+.hero-heading {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 35px;
+margin-bottom: 25px;
+}
+
+.hero-logo {
+width: 230px;
+height: 230px;
+object-fit: contain;
+background: #ffffff;
+border-radius: 50%;
+padding: 8px;
+flex-shrink: 0;
+}
+
+.hero-heading .college-name {
+margin: 0;
+}
+
+@media (max-width: 800px) {
+.hero-heading {
+flex-direction: column;
+gap: 20px;
+}
+
+```
+.hero-logo {
+    width: 150px;
+    height: 150px;
+}
+
+.navbar-logo {
+    width: 42px;
+    height: 42px;
+}
+```
+
+}
+
 
         .status {
             padding: 9px 16px;
@@ -293,18 +352,26 @@
             }
         }
     </style>
-    ```
 
 </head>
 
 <body>
 
-```
 <header class="navbar">
-    <div class="brand">
-        SAI RAJESWARI INSTITUTE OF TECHNOLOGY
-        <span>TECHNOHOLIX 2K26</span>
+    <div class="brand-container">
+        <img th:src="@{/images/srit-logo.png}"
+             src="/images/srit-logo.png"
+             alt="SRIT College Logo"
+             class="navbar-logo">
+
+        <div class="brand">
+            SAI RAJESWARI INSTITUTE OF TECHNOLOGY (UGC AUTONOMOUS)
+            <span>TECHNOHOLIX 2K26</span>
+        </div>
+
+
     </div>
+
 
     <div class="status">Competition Console</div>
 </header>
@@ -313,9 +380,17 @@
 
     <section class="hero">
 
-        <h1 class="college-name">
-            SAI RAJESWARI INSTITUTE OF TECHNOLOGY
-        </h1>
+        <div class="hero-heading">
+            <img th:src="@{/images/srit-logo.png}"
+                 src="/images/srit-logo.png"
+                 alt="SRIT College Logo"
+                 class="hero-logo">
+
+            <h1 class="college-name">
+                SAI RAJESWARI INSTITUTE OF TECHNOLOGY (UGC AUTONOMOUS)
+            </h1>
+
+        </div>
 
         <div class="event-name">
             TECHNOHOLIX 2K26
@@ -328,8 +403,8 @@
         <h2>TECHNICAL QUIZ</h2>
 
         <p>
-            Test your technical knowledge, challenge your thinking,
-            and compete in the Technical Quiz at TECHNOHOLIX 2K26.
+            Test your technical knowledge, challenge your thinking
+            at TECHNOHOLIX 2K26.
             Select a round below to begin.
         </p>
 
@@ -390,9 +465,7 @@
 <footer>
     <strong>TECHNICAL QUIZ</strong><br>
     SAI RAJESWARI INSTITUTE OF TECHNOLOGY · TECHNOHOLIX 2K26<br>
-    Offline Quiz Console
 </footer>
-```
 
 </body>
 </html>
